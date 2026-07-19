@@ -5,7 +5,7 @@ from app import schemas,models
 from typing import List
 
 
-router=APIRouter(prefix="/post",tags=["Post"])
+router=APIRouter(prefix="/posts",tags=["Post"])
 
 @router.get("/",response_model=List[schemas.Post])
 def get_posts(skip:int=0,limit:int=10,db:Session=Depends(get_db)):
