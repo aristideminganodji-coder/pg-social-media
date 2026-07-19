@@ -25,6 +25,10 @@ def get_post(post_id:int,db:Session=Depends(get_db)):
 
 @router.post("/",status_code=status.HTTP_201_CREATED,response_model=schemas.Post)
 def create_post(post:schemas.PostCreate,db:Session=Depends(get_db)):
+    user=db.query(models.User).filter(models.User.id==post.owner_id).first()
+    if not user:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail=f"user not found")
+    
     new_post=models.Post(**post.dict())
     db.add(new_post)
     db.commit()
